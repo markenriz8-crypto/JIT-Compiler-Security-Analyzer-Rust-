@@ -1,0 +1,56 @@
+[package]
+name = "jit-security-analyzer"
+version = "0.1.0"
+edition = "2021"
+authors = ["Security Researcher <security@example.com>"]
+description = "Advanced JIT compiler security analysis and exploitation toolkit"
+license = "MIT"
+
+[dependencies]
+clap = { version = "4.4", features = ["derive"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tokio = { version = "1.0", features = ["full"] }
+anyhow = "1.0"
+thiserror = "1.0"
+log = "0.4"
+env_logger = "0.10"
+colored = "2.0"
+hex = "0.4"
+memmap2 = "0.9"
+capstone = "0.11"
+goblin = "0.8"
+regex = "1.10"
+rayon = "1.8"
+crossbeam = "0.8"
+parking_lot = "0.12"
+dashmap = "5.5"
+petgraph = "0.6"
+rand = "0.8"
+sha2 = "0.10"
+aes = "0.8"
+block-modes = "0.9"
+
+[target.'cfg(windows)'.dependencies]
+winapi = { version = "0.3", features = ["processthreadsapi", "memoryapi", "handleapi", "winnt"] }
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+nix = "0.27"
+
+[dev-dependencies]
+criterion = "0.5"
+
+[[bench]]
+name = "jit_analysis"
+harness = false
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+
+[profile.dev]
+opt-level = 0
+debug = true
